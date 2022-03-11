@@ -1,0 +1,1 @@
+The TagsField is an specialisation of the [SearchField](SearchField) and allows the creation of a list of tags based on the accepted / committed search results.
