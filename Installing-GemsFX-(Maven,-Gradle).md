@@ -1,12 +1,12 @@
-#### Version Compatibility
+### Version Compatibility
 
 - **For Java 11**: The last version of GemsFX compatible with Java 11 is **2.6.0**.
 - **For Java 17+**: Starting from version **2.6.6**, GemsFX requires Java 17 or later.
 
-#### Installation
+### Installation
 Add the GemsFX library to your project by including the following dependency in your build configuration.
 
-#### Using Maven
+### Using Maven
 
 Depending on your JDK version, add the appropriate dependency to your `pom.xml`:
 
@@ -29,7 +29,7 @@ Depending on your JDK version, add the appropriate dependency to your `pom.xml`:
    </dependency>
    ```
 
-#### Using Gradle
+### Using Gradle
 
 Depending on your JDK version, add the appropriate dependency to your `build.gradle`:
 
