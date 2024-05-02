@@ -1,5 +1,3 @@
-## Installing GemsFX Library
-
 #### Version Compatibility
 
 - **For Java 11**: The last version of GemsFX compatible with Java 11 is **2.6.0**.
