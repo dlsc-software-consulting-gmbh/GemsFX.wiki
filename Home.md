@@ -1,4 +1,4 @@
-# Welcome
+## Welcome
 
 GemsFX offers a rich set of custom JavaFX controls designed to enhance your application's user interface with modern, feature-rich components. Whether you need advanced date pickers, multi column list view, or interactive dialogs, GemsFX has something to offer.
 
