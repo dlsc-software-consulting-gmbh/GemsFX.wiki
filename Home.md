@@ -6,7 +6,7 @@ GemsFX offers a rich set of custom JavaFX controls designed to enhance your appl
 
 Here are some quick links to get you started with GemsFX:
 
-- [Quick Start Guide](quick-start-guide-link)
+- [Get GemsFX (maven,gradle)](https://github.com/dlsc-software-consulting-gmbh/GemsFX/wiki/Installing-GemsFX-Library-(Maven,-Gradle))
 
 Explore detailed guides and API documentation to fully utilize GemsFX in your projects. Don't forget to check out the [examples section](examples-section-link) for inspiration!
 
