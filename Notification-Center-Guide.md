@@ -46,7 +46,7 @@ public class SimpleNotificationsApp extends Application {
 }
 ```
 
-#### 2. Incorporating Weather Notifications
+#### Step 2. Incorporating Weather Notifications
 Add weather-related data models and image resources.
 ```java
 public class SimpleNotificationsApp extends Application {
@@ -83,7 +83,7 @@ public class SimpleNotificationsApp extends Application {
 }
 ```
 
-#### 3. Creating and Adding Weather Notification Groups
+#### Step 3. Creating and Adding Weather Notification Groups
 Define a weather notification group and add it to the InfoCenterView.
 ```java
 public class SimpleNotificationsApp extends Application {
@@ -140,7 +140,7 @@ public class SimpleNotificationsApp extends Application {
 }
 ```
 
-#### 4. Adding Weather Notifications
+#### Step 4. Adding Weather Notifications
 Create and add weather notifications to the weather group, illustrating how the Notification system dynamically updates.
 ```java
 import com.dlsc.gemsfx.infocenter.InfoCenterPane;
