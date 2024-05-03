@@ -11,6 +11,7 @@ GemsFX provides a robust yet user-friendly notification management system.
 
 ### Getting Started
 This guide will demonstrate how you can leverage this system to create a notification center panel with weather and message notifications.
+
 <img width="462" alt="image" src="https://github.com/dlsc-software-consulting-gmbh/GemsFX/assets/75261429/bfcf1690-02e1-4c88-899c-6635f936144b">
 
 
