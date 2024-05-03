@@ -217,6 +217,7 @@ public class SimpleNotificationsApp extends Application {
 #### Step 4. Adding Weather Notifications
 
 Create and add weather notifications to the weather group, illustrating how the Notification system dynamically updates.
+
 <img width="800" alt="image" src="https://github.com/dlsc-software-consulting-gmbh/GemsFX/assets/75261429/663541e5-2fd6-4140-a438-1c2e0de8d3a2">
 
 ```java
@@ -315,6 +316,7 @@ public class SimpleNotificationsApp extends Application {
 
 With the experience gained from creating the weather group, we can now "replicate" this approach to add new message
 groups.
+
 <img width="475" alt="image" src="https://github.com/dlsc-software-consulting-gmbh/GemsFX/assets/75261429/1f1d7f66-8dfb-4ccf-b80d-99c1d5bc39bc">
 
 ```java
@@ -449,6 +451,7 @@ public class SimpleNotificationsApp extends Application {
 #### Step 6: Add Notification Actions for Messages
 
 Add actions to the message notifications to allow users to respond to messages. e.g., "Reply" and "Delete".
+
 <img width="417" alt="image" src="https://github.com/dlsc-software-consulting-gmbh/GemsFX/assets/75261429/42485f50-275e-4b0b-b289-ab7a059b28c7">
 
 ```java
