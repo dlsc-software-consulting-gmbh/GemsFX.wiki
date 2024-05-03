@@ -24,10 +24,17 @@ public class SimpleNotificationsApp extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
         
-        // Create an instance of InfoCenterPane
+        // 1. Create an instance of InfoCenterPane
         InfoCenterPane infoCenterPane = new InfoCenterPane();
         infoCenterPane.setStyle("-fx-background-color: white;");
-
+        
+        // 2. Since our primary focus is on demonstrating the creation and display of notifications,
+        //     we can omit setting content nodes for the InfoCenterPane.
+        BorderPane content = new BorderPane();
+        content.setCenter(new Label("This is the main content area"));
+        infoCenterPane.setContent(content);
+        
+        // 3. Set the InfoCenterPane as the root node of the scene
         Scene scene = new Scene(infoCenterPane, 800, 600);
         primaryStage.setScene(scene);
         primaryStage.show();
