@@ -1,6 +1,12 @@
 ### Overview
 GemsFX provides a robust yet user-friendly notification management system.
 
+Quick links:
+- [Key Components](#key-components)
+- [Getting Started](#getting-started)
+- [Common Method Reference](#common-method-reference)
+- [Additional References](#additional-references)
+
 ### Key Components
 - **InfoCenterPane**: This is the primary container used in GemsFX for displaying notifications. It can serve as the root node of an application, allowing it to not only host regular views but also integrate a specialized component, InfoCenterView, for managing notifications.
 - **InfoCenterView**: This component is responsible for the management of notification groups within the InfoCenterPane. It organizes how notification groups are displayed and interacted with, providing a streamlined interface for notification handling.
