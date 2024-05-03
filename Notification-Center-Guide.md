@@ -662,7 +662,7 @@ public class SimpleNotificationsApp extends Application {
 
 ### Additional References
 
-1. **Notification System:** If you want to learn more, you can check the source code of relevant classes in the GemsFX
+1. If you want to learn more about notification system, you can check the source code of relevant classes in the GemsFX
    project.
 2. For more complex examples, you can refer to
    the [InfoCenterApp](https://github.com/dlsc-software-consulting-gmbh/GemsFX/blob/master/gemsfx-demo/src/main/java/com/dlsc/gemsfx/demo/InfoCenterApp.java).
