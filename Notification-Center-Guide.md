@@ -15,6 +15,8 @@ Now, we will create this JavaFX program with notifications together step by step
 <img width="462" alt="image" src="https://github.com/dlsc-software-consulting-gmbh/GemsFX/assets/75261429/bfcf1690-02e1-4c88-899c-6635f936144b">
 
 ### Key Components
+These are some descriptions regarding the core of the notification system, helping us grasp the concepts quickly.
+> If they are difficult to read, you can skip this section; we will further illustrate using simple code.
 
 | Component          | Description                                                                                                                                                                                                                                                                                                               |
 |--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
