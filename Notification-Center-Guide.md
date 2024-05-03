@@ -2,15 +2,17 @@
 GemsFX provides a robust yet user-friendly notification management system.
 
 ### Key Components
-- InfoCenterPane: This is the primary container used in GemsFX for displaying notifications. It can serve as the root node of an application, allowing it to not only host regular views but also integrate a specialized component, InfoCenterView, for managing notifications.
-- InfoCenterView: This component is responsible for the management of notification groups within the InfoCenterPane. It organizes how notification groups are displayed and interacted with, providing a streamlined interface for notification handling.
-- NotificationGroup: This class is used to manage collections of notifications. It allows for notifications within the same group to be handled collectively, supporting functionalities such as custom view factories for individualized notification appearances and sorting capabilities to control the order of notification presentation.
-- NotificationView: This represents the visual representation of a notification. It is where the design and layout of a notification are defined, making it crucial for the visual consistency and appeal of notifications.
-- Notification: At the core of the system, this class acts as the data model for a notification. It defines essential attributes of a notification such as its title, summary, and the time of occurrence, providing the foundational information needed for display in a NotificationView.
+- **InfoCenterPane**: This is the primary container used in GemsFX for displaying notifications. It can serve as the root node of an application, allowing it to not only host regular views but also integrate a specialized component, InfoCenterView, for managing notifications.
+- **InfoCenterView**: This component is responsible for the management of notification groups within the InfoCenterPane. It organizes how notification groups are displayed and interacted with, providing a streamlined interface for notification handling.
+- **NotificationGroup**: This class is used to manage collections of notifications. It allows for notifications within the same group to be handled collectively, supporting functionalities such as custom view factories for individualized notification appearances and sorting capabilities to control the order of notification presentation.
+- **NotificationView**: This represents the visual representation of a notification. It is where the design and layout of a notification are defined, making it crucial for the visual consistency and appeal of notifications.
+- **NotificationAction**: Actions can be attached to notifications via Notification.getActions(). The UI will create a control (button or menu item) for each action so that the user can trigger the action. This allows for a quick response on incoming notifications, e.g. "open the mail".
+- **Notification**: At the core of the system, this class acts as the data model for a notification. It defines essential attributes of a notification such as its title, summary, and the time of occurrence, providing the foundational information needed for display in a NotificationView.
 
 ### Getting Started
 This guide will demonstrate how you can leverage this system to create a notification center panel with weather and message notifications.
-<img width="456" alt="image" src="https://github.com/dlsc-software-consulting-gmbh/GemsFX/assets/75261429/1d025a80-3488-43eb-8407-189df976b516">
+<img width="462" alt="image" src="https://github.com/dlsc-software-consulting-gmbh/GemsFX/assets/75261429/bfcf1690-02e1-4c88-899c-6635f936144b">
+
 
 #### Tips
 - GemsFX Version: 2.11.0
@@ -297,7 +299,6 @@ public class SimpleNotificationsApp extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        Locale.setDefault(Locale.UK);
         InfoCenterPane infoCenterPane = new InfoCenterPane();
         infoCenterPane.setStyle("-fx-background-color: white;");
         NotificationGroup<Weather, WeatherNotification> weatherGroup = new NotificationGroup<>("Weather");
@@ -350,6 +351,151 @@ public class SimpleNotificationsApp extends Application {
             weatherGroup.getNotifications().add(weatherNotification);
             
             // create a message notification
+            messageGroup.getNotifications().add(new MessageNotification(new Message("John Doe", "Coffee break? Meet in the lounge at 3.", ZonedDateTime.now())));
+        });
+
+        Scene scene = new Scene(infoCenterPane, 800, 600);
+        primaryStage.setTitle("GemsFX Notifications");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+
+        PauseTransition pt = new PauseTransition(Duration.seconds(1));
+        pt.setOnFinished(e -> {
+            Weather zurichWeather = new Weather(
+                    ZonedDateTime.now(),
+                    "Clear skies",
+                    "Ideal for outdoor photography.",
+                    "Zurich, 15~20°C, light breeze."
+            );
+            WeatherNotification weatherNotification = new WeatherNotification(zurichWeather);
+            weatherGroup.getNotifications().add(weatherNotification);
+        });
+        pt.play();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+```
+
+#### Step 6: Add Notification Actions for Messages
+Add actions to the message notifications to allow users to respond to messages. e.g., "Reply" and "Delete".
+<img width="417" alt="image" src="https://github.com/dlsc-software-consulting-gmbh/GemsFX/assets/75261429/42485f50-275e-4b0b-b289-ab7a059b28c7">
+
+```java
+import com.dlsc.gemsfx.infocenter.InfoCenterPane;
+import com.dlsc.gemsfx.infocenter.Notification;
+import com.dlsc.gemsfx.infocenter.NotificationAction;
+import com.dlsc.gemsfx.infocenter.NotificationGroup;
+import com.dlsc.gemsfx.infocenter.NotificationView;
+import javafx.animation.PauseTransition;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
+import javafx.util.Duration;
+
+import java.time.ZonedDateTime;
+import java.util.Locale;
+
+public class SimpleNotificationsApp extends Application {
+
+    private final Image weatherImage = new Image("https://icons.iconarchive.com/icons/wineass/ios7-redesign/256/Weather-icon.png", true);
+
+    public record Weather(ZonedDateTime time, String forecast, String tips, String details) {}
+
+    public static class WeatherNotification extends Notification<Weather> {
+        public WeatherNotification(Weather weather) {
+            super(weather.forecast(), weather.details(), weather.time());
+            setUserObject(weather);
+        }
+    }
+
+    private final Image messageImage = new Image("https://icons.iconarchive.com/icons/wineass/ios7-redesign/256/Messages-icon.png", true);
+
+    public record Message(String from, String content, ZonedDateTime time) {
+    }
+
+    public static class MessageNotification extends Notification<Message> {
+        public MessageNotification(Message message) {
+            super(message.from(), message.content(), message.time());
+
+            //1. Create a replay action to the notification
+            NotificationAction<Object> replyAction = new NotificationAction<>("Reply", notification -> {
+                // This is where you would implement the reply logic. Maybe open a new window or dialog?
+                System.out.println("Replying to message from " + message.from());
+                // Hide the parent view and remove the notification from its group when the user clicks on it. This is the default behaviour.
+                return OnClickBehaviour.HIDE_AND_REMOVE;
+            });
+
+            //2. Create a delete action to the notification
+            NotificationAction<Object> deleteAction = new NotificationAction<>("Delete", notification -> {
+                // This is where you would implement the delete logic. Maybe remove the message from the database?
+                System.out.println("Deleting message ... ");
+                // Remove the notification from its group when the user clicks on it.
+                return OnClickBehaviour.REMOVE;
+            });
+
+            //3. Add the actions to the notification
+            getActions().addAll(replyAction, deleteAction);
+        }
+    }
+
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+        InfoCenterPane infoCenterPane = new InfoCenterPane();
+        infoCenterPane.setStyle("-fx-background-color: white;");
+        NotificationGroup<Weather, WeatherNotification> weatherGroup = new NotificationGroup<>("Weather");
+        weatherGroup.setViewFactory(notification -> {
+            NotificationView<Weather, WeatherNotification> view = new NotificationView<>(notification);
+            ImageView graphic = new ImageView(weatherImage);
+            graphic.setPreserveRatio(true);
+            graphic.setFitWidth(48);
+            view.setGraphic(graphic);
+            Weather weather = notification.getUserObject();
+            view.setContent(new Label(weather.tips()));
+            return view;
+        });
+
+        infoCenterPane.getInfoCenterView().getGroups().add(weatherGroup);
+
+        NotificationGroup<Message, MessageNotification> messageGroup = new NotificationGroup<>("Message");
+        messageGroup.setViewFactory(notification -> {
+            NotificationView<Message, MessageNotification> view = new NotificationView<>(notification);
+
+            ImageView graphic = new ImageView(messageImage);
+            graphic.setPreserveRatio(true);
+            graphic.setFitWidth(48);
+            view.setGraphic(graphic);
+
+            return view;
+        });
+
+        messageGroup.getNotifications().add(new MessageNotification(new Message("Jane Doe", "Dinner tonight at 7 PM. Please don't be late!", ZonedDateTime.now())));
+        infoCenterPane.getInfoCenterView().getGroups().add(messageGroup);
+
+        messageGroup.setSortOrder(0);
+        weatherGroup.setSortOrder(1);
+
+        BorderPane content = new BorderPane();
+        Button button = new Button("Create notifications!");
+        content.setCenter(button);
+        infoCenterPane.setContent(content);
+        button.setOnAction(evt-> {
+            Weather weather = new Weather(
+                    ZonedDateTime.now(),
+                    "Sunny",
+                    "UV levels high today – wear sunscreen!",
+                    "London, 15~24°C, light breeze"
+            );
+            WeatherNotification weatherNotification = new WeatherNotification(weather);
+            weatherGroup.getNotifications().add(weatherNotification);
+
             messageGroup.getNotifications().add(new MessageNotification(new Message("John Doe", "Coffee break? Meet in the lounge at 3.", ZonedDateTime.now())));
         });
 
