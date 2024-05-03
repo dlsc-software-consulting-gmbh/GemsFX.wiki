@@ -242,3 +242,7 @@ public class SimpleNotificationsApp extends Application {
     }
 }
 ```
+
+Running this demo application will display weather notifications.
+<img width="800" alt="image" src="https://github.com/dlsc-software-consulting-gmbh/GemsFX/assets/75261429/663541e5-2fd6-4140-a438-1c2e0de8d3a2">
+
