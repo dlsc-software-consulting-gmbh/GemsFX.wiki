@@ -7,7 +7,7 @@ GemsFX offers a rich set of custom JavaFX controls designed to enhance your appl
 Here are some quick links to get you started with GemsFX:
 
 - [Installing GemsFX (Maven, Gradle)](https://github.com/dlsc-software-consulting-gmbh/GemsFX/wiki/Installing-GemsFX-(Maven,-Gradle))
-- [[Notification Center Guide](https://github.com/dlsc-software-consulting-gmbh/GemsFX/wiki/Notification-Center-Guide)
+- [Notification Center Guide](https://github.com/dlsc-software-consulting-gmbh/GemsFX/wiki/Notification-Center-Guide)
 
 Explore detailed guides and API documentation to fully utilize GemsFX in your projects. Don't forget to check out the [examples section](examples-section-link) for inspiration!
 
