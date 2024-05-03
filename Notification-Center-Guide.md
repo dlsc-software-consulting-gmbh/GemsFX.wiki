@@ -40,7 +40,7 @@ message notifications.
 
 #### Tips
 
-- GemsFX Version: 2.12.0
+- GemsFX Version: 2.11.0
 - Java Version: 17
 - Images: Icons used in this guide are sourced from https://www.iconarchive.com. License: free for non-commercial use.
 
@@ -49,30 +49,37 @@ message notifications.
 Start by creating a basic JavaFX application structure and initialize the InfoCenterPane.
 
 ```java
+import com.dlsc.gemsfx.infocenter.InfoCenterPane;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
+
 public class SimpleNotificationsApp extends Application {
 
-    @Override
-    public void start(Stage primaryStage) throws Exception {
+  @Override
+  public void start(Stage primaryStage) throws Exception {
 
-        // 1. Create an instance of InfoCenterPane
-        InfoCenterPane infoCenterPane = new InfoCenterPane();
-        infoCenterPane.setStyle("-fx-background-color: white;");
+    // 1. Create an instance of InfoCenterPane
+    InfoCenterPane infoCenterPane = new InfoCenterPane();
+    infoCenterPane.setStyle("-fx-background-color: white;");
 
-        // 2. set the content of the InfoCenterPane
-        BorderPane content = new BorderPane();
-        Button button = new Button("Create notifications!");
-        content.setCenter(button);
-        infoCenterPane.setContent(content);
+    // 2. set the content of the InfoCenterPane
+    BorderPane content = new BorderPane();
+    Button button = new Button("Create notifications!");
+    content.setCenter(button);
+    infoCenterPane.setContent(content);
 
-        // 3. Set the InfoCenterPane as the root node of the scene
-        Scene scene = new Scene(infoCenterPane, 800, 600);
-        primaryStage.setScene(scene);
-        primaryStage.show();
-    }
+    // 3. Set the InfoCenterPane as the root node of the scene
+    Scene scene = new Scene(infoCenterPane, 800, 600);
+    primaryStage.setScene(scene);
+    primaryStage.show();
+  }
 
-    public static void main(String[] args) {
-        launch(args);
-    }
+  public static void main(String[] args) {
+    launch(args);
+  }
 }
 ```
 
@@ -81,43 +88,54 @@ public class SimpleNotificationsApp extends Application {
 Add weather-related data models and image resources.
 
 ```java
+import com.dlsc.gemsfx.infocenter.InfoCenterPane;
+import com.dlsc.gemsfx.infocenter.Notification;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
+
+import java.time.ZonedDateTime;
+
 public class SimpleNotificationsApp extends Application {
 
-    // 1. Image for Weather
-    private final Image weatherImage = new Image("https://icons.iconarchive.com/icons/wineass/ios7-redesign/256/Weather-icon.png", true);
+  // 1. Image for Weather
+  private final Image weatherImage = new Image("https://icons.iconarchive.com/icons/wineass/ios7-redesign/256/Weather-icon.png", true);
 
-    // 2. Weather Data Model
-    public record Weather(ZonedDateTime time, String forecast, String tips, String details) {
+  // 2. Weather Data Model
+  public record Weather(ZonedDateTime time, String forecast, String tips, String details) {
+  }
+
+  // 3. Weather Notification Data Model
+  public static class WeatherNotification extends Notification<Weather> {
+    public WeatherNotification(Weather weather) {
+      super(weather.forecast(), weather.details, weather.time());
+      // 3-1. Optional: set user object to store additional data.
+      //       If we need to get some data from the notification, we can use this.
+      setUserObject(weather);
     }
+  }
 
-    // 3. Weather Notification Data Model
-    public static class WeatherNotification extends Notification<Weather> {
-        public WeatherNotification(Weather weather) {
-            super(weather.forecast(), weather.details, weather.time());
-            // 3-1. Optional: set user object to store additional data. 
-            //       If we need to get some data from the notification, we can use this.
-            setUserObject(weather);
-        }
-    }
+  @Override
+  public void start(Stage primaryStage) throws Exception {
+    InfoCenterPane infoCenterPane = new InfoCenterPane();
+    infoCenterPane.setStyle("-fx-background-color: white;");
 
-    @Override
-    public void start(Stage primaryStage) throws Exception {
-        InfoCenterPane infoCenterPane = new InfoCenterPane();
-        infoCenterPane.setStyle("-fx-background-color: white;");
+    BorderPane content = new BorderPane();
+    Button button = new Button("Create notifications!");
+    content.setCenter(button);
+    infoCenterPane.setContent(content);
 
-        BorderPane content = new BorderPane();
-        Button button = new Button("Create notifications!");
-        content.setCenter(button);
-        infoCenterPane.setContent(content);
+    Scene scene = new Scene(infoCenterPane, 800, 600);
+    primaryStage.setScene(scene);
+    primaryStage.show();
+  }
 
-        Scene scene = new Scene(infoCenterPane, 800, 600);
-        primaryStage.setScene(scene);
-        primaryStage.show();
-    }
-
-    public static void main(String[] args) {
-        launch(args);
-    }
+  public static void main(String[] args) {
+    launch(args);
+  }
 }
 ```
 
@@ -126,63 +144,78 @@ public class SimpleNotificationsApp extends Application {
 Define a weather notification group and add it to the InfoCenterView.
 
 ```java
+import com.dlsc.gemsfx.infocenter.InfoCenterPane;
+import com.dlsc.gemsfx.infocenter.Notification;
+import com.dlsc.gemsfx.infocenter.NotificationGroup;
+import com.dlsc.gemsfx.infocenter.NotificationView;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
+
+import java.time.ZonedDateTime;
+
 public class SimpleNotificationsApp extends Application {
 
-    private final Image weatherImage = new Image("https://icons.iconarchive.com/icons/wineass/ios7-redesign/256/Weather-icon.png", true);
+  private final Image weatherImage = new Image("https://icons.iconarchive.com/icons/wineass/ios7-redesign/256/Weather-icon.png", true);
 
-    public record Weather(ZonedDateTime time, String forecast, String tips, String details) {
+  public record Weather(ZonedDateTime time, String forecast, String tips, String details) {
+  }
+
+  public static class WeatherNotification extends Notification<Weather> {
+    public WeatherNotification(Weather weather) {
+      super(weather.forecast(), weather.details(), weather.time());
+      setUserObject(weather);
     }
+  }
 
-    public static class WeatherNotification extends Notification<Weather> {
-        public WeatherNotification(Weather weather) {
-            super(weather.forecast(), weather.details(), weather.time());
-            setUserObject(weather);
-        }
-    }
+  @Override
+  public void start(Stage primaryStage) throws Exception {
+    InfoCenterPane infoCenterPane = new InfoCenterPane();
+    infoCenterPane.setStyle("-fx-background-color: white;");
 
-    @Override
-    public void start(Stage primaryStage) throws Exception {
-        InfoCenterPane infoCenterPane = new InfoCenterPane();
-        infoCenterPane.setStyle("-fx-background-color: white;");
+    // 1. Create a Weather Notification Group
+    NotificationGroup<Weather, WeatherNotification> weatherGroup = new NotificationGroup<>("Weather");
 
-        // 1. Create a Weather Notification Group
-        NotificationGroup<Weather, WeatherNotification> weatherGroup = new NotificationGroup<>("Weather");
+    // 2. Set View Factory for Weather Group. Convert Notification Data model to View
+    weatherGroup.setViewFactory(notification -> {
+      // 2-1. Create a NotificationView for Weather
+      NotificationView<Weather, WeatherNotification> view = new NotificationView<>(notification);
 
-        // 2. Set View Factory for Weather Group. Convert Notification Data model to View
-        weatherGroup.setViewFactory(notification -> {
-            // 2-1. Create a NotificationView for Weather
-            NotificationView<Weather, WeatherNotification> view = new NotificationView<>(notification);
+      // 2-2. Optional: set custom graphic for the notification. if not set, default graphic will be used.
+      ImageView graphic = new ImageView(weatherImage);
+      graphic.setPreserveRatio(true);
+      graphic.setFitWidth(48);
+      view.setGraphic(graphic);
 
-            // 2-2. Optional: set custom graphic for the notification. if not set, default graphic will be used.
-            ImageView graphic = new ImageView(weatherImage);
-            graphic.setPreserveRatio(true);
-            graphic.setFitWidth(48);
-            view.setGraphic(graphic);
+      // 2-3. Optional: Set content of the notification view. Here, we are displaying weather tips.
+      //     You can customize the content as needed.
+      Weather weather = notification.getUserObject();
+      view.setContent(new Label(weather.tips()));
 
-            // 2-3. Optional: Set content of the notification view. Here, we are displaying weather tips.
-            //     You can customize the content as needed.
-            Weather weather = notification.getUserObject();
-            view.setContent(new Label(weather.tips()));
+      return view;
+    });
 
-            return view;
-        });
+    // 3. Add Weather Group to InfoCenterPane
+    infoCenterPane.getInfoCenterView().getGroups().add(weatherGroup);
 
-        // 3. Add Weather Group to InfoCenterPane
-        infoCenterPane.getInfoCenterView().getGroups().add(weatherGroup);
+    BorderPane content = new BorderPane();
+    Button button = new Button("Create notifications!");
+    content.setCenter(button);
+    infoCenterPane.setContent(content);
 
-        BorderPane content = new BorderPane();
-        Button button = new Button("Create notifications!");
-        content.setCenter(button);
-        infoCenterPane.setContent(content);
+    Scene scene = new Scene(infoCenterPane, 800, 600);
+    primaryStage.setScene(scene);
+    primaryStage.show();
+  }
 
-        Scene scene = new Scene(infoCenterPane, 800, 600);
-        primaryStage.setScene(scene);
-        primaryStage.show();
-    }
-
-    public static void main(String[] args) {
-        launch(args);
-    }
+  public static void main(String[] args) {
+    launch(args);
+  }
 }
 ```
 
