@@ -535,11 +535,13 @@ public class SimpleNotificationsApp extends Application {
 
 #### Notification
 
-| Method                                   | Description                                                                                                                                              |
-|------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `setUserObject(T obj)`                   | Pass additional data to the `NotificationView`. Useful for transferring detailed information beyond basic notification content.                          |
-| `setExpanded(boolean expanded)`          | Sets whether the notification's content area is expanded by default. Note: This setting is only relevant if a content area is defined.                   |
-| `setOnClick(OnClickBehaviour behaviour)` | Determines the response to click events on the notification. Possible values: `NONE`, `REMOVE`, `HIDE`, `HIDE_AND_REMOVE`. Default is `HIDE_AND_REMOVE`. |
+| Method                                            | Description                                                                                                                                              |
+|---------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `setUserObject(T obj)`                            | Pass additional data to the `NotificationView`. Useful for transferring detailed information beyond basic notification content.                          |
+| `setExpanded(boolean expanded)`                   | Sets whether the notification's content area is expanded by default. Note: This setting is only relevant if a content area is defined.                   |
+| `setOnClick(OnClickBehaviour behaviour)`          | Determines the response to click events on the notification. Possible values: `NONE`, `REMOVE`, `HIDE`, `HIDE_AND_REMOVE`. Default is `HIDE_AND_REMOVE`. |
+| `ObservableList<NotificationAction> getActions()` | A list of (optional) actions that the user can perform directly from within the notification.                                                            |
+
 
 #### NotificationView
 
