@@ -27,11 +27,11 @@ public class SimpleNotificationsApp extends Application {
         // 1. Create an instance of InfoCenterPane
         InfoCenterPane infoCenterPane = new InfoCenterPane();
         infoCenterPane.setStyle("-fx-background-color: white;");
-        
-        // 2. Since our primary focus is on demonstrating the creation and display of notifications,
-        //     we can omit setting content nodes for the InfoCenterPane.
+
+        // 2. set the content of the InfoCenterPane
         BorderPane content = new BorderPane();
-        content.setCenter(new Label("This is the main content area"));
+        Button button = new Button("Create notifications!");
+        content.setCenter(button);
         infoCenterPane.setContent(content);
         
         // 3. Set the InfoCenterPane as the root node of the scene
@@ -72,6 +72,11 @@ public class SimpleNotificationsApp extends Application {
         InfoCenterPane infoCenterPane = new InfoCenterPane();
         infoCenterPane.setStyle("-fx-background-color: white;");
 
+        BorderPane content = new BorderPane();
+        Button button = new Button("Create notifications!");
+        content.setCenter(button);
+        infoCenterPane.setContent(content);
+        
         Scene scene = new Scene(infoCenterPane, 800, 600);
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -128,6 +133,11 @@ public class SimpleNotificationsApp extends Application {
 
         // 3. Add Weather Group to InfoCenterPane
         infoCenterPane.getInfoCenterView().getGroups().add(weatherGroup);
+
+        BorderPane content = new BorderPane();
+        Button button = new Button("Create notifications!");
+        content.setCenter(button);
+        infoCenterPane.setContent(content);
         
         Scene scene = new Scene(infoCenterPane, 800, 600);
         primaryStage.setScene(scene);
@@ -150,14 +160,19 @@ import com.dlsc.gemsfx.infocenter.NotificationView;
 import javafx.animation.PauseTransition;
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import java.time.ZonedDateTime;
+import java.util.Locale;
+
 public class SimpleNotificationsApp extends Application {
-    
+
     private final Image weatherImage = new Image("https://icons.iconarchive.com/icons/wineass/ios7-redesign/256/Weather-icon.png", true);
 
     public record Weather(ZonedDateTime time, String forecast, String tips, String details) {}
@@ -186,18 +201,35 @@ public class SimpleNotificationsApp extends Application {
         });
 
         infoCenterPane.getInfoCenterView().getGroups().add(weatherGroup);
+
+        BorderPane content = new BorderPane();
+        Button button = new Button("Create notifications!");
+        content.setCenter(button);
+        infoCenterPane.setContent(content);
+        // 1. After clicking the button, create a new London weather notification and add it to the weather group.
+        button.setOnAction(evt-> {
+            Weather weather = new Weather(
+                    ZonedDateTime.now(),
+                    "Sunny",
+                    "UV levels high today – wear sunscreen!",
+                    "London, 15~24°C, light breeze"
+            );
+            WeatherNotification weatherNotification = new WeatherNotification(weather);
+            weatherGroup.getNotifications().add(weatherNotification);
+        });
+
         Scene scene = new Scene(infoCenterPane, 800, 600);
         primaryStage.setScene(scene);
         primaryStage.show();
 
-        // 1. Simulate Weather Notification, after 1 seconds delay create a new weather notification. 
+        // 2. After 1 second, create a new Zurich weather notification and add it to the weather group.
         PauseTransition pt = new PauseTransition(Duration.seconds(1));
         pt.setOnFinished(e -> {
             Weather zurichWeather = new Weather(
-                ZonedDateTime.now(),
-                "Sunny",
-                "Ideal for outdoor photography.",
-                "Zurich, 15~20°C, light breeze."
+                    ZonedDateTime.now(),
+                    "Clear skies",
+                    "Ideal for outdoor photography.",
+                    "Zurich, 15~20°C, light breeze."
             );
             WeatherNotification weatherNotification = new WeatherNotification(zurichWeather);
             weatherGroup.getNotifications().add(weatherNotification);
