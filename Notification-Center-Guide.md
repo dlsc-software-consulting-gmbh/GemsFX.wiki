@@ -11,27 +11,20 @@ Quick links:
 - [Additional References](#additional-references)
 ### Preview Image
 Now, we will create this JavaFX program with notifications together step by step.
+
 <img width="462" alt="image" src="https://github.com/dlsc-software-consulting-gmbh/GemsFX/assets/75261429/bfcf1690-02e1-4c88-899c-6635f936144b">
 
 ### Key Components
 
-- **InfoCenterPane**: This is the primary container used in GemsFX for displaying notifications. It can serve as the
-  root node of an application, allowing it to not only host regular views but also integrate a specialized component,
-  InfoCenterView, for managing notifications.
-- **InfoCenterView**: This component is responsible for the management of notification groups within the InfoCenterPane.
-  It organizes how notification groups are displayed and interacted with, providing a streamlined interface for
-  notification handling.
-- **NotificationGroup**: This class is used to manage collections of notifications. It allows for notifications within
-  the same group to be handled collectively, supporting functionalities such as custom view factories for individualized
-  notification appearances and sorting capabilities to control the order of notification presentation.
-- **NotificationView**: This represents the visual representation of a notification. It is where the design and layout
-  of a notification are defined, making it crucial for the visual consistency and appeal of notifications.
-- **NotificationAction**: Actions can be attached to notifications via Notification.getActions(). The UI will create a
-  control (button or menu item) for each action so that the user can trigger the action. This allows for a quick
-  response on incoming notifications, e.g. "open the mail".
-- **Notification**: At the core of the system, this class acts as the data model for a notification. It defines
-  essential attributes of a notification such as its title, summary, and the time of occurrence, providing the
-  foundational information needed for display in a NotificationView.
+| Component          | Description                                                                                                                                                                                                                                                                                                               |
+|--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| InfoCenterPane     | This is the primary container used in GemsFX for displaying notifications. It can serve as the root node of an application, allowing it to not only host regular views but also integrate a specialized component, InfoCenterView, for managing notifications.                                                            |
+| InfoCenterView     | This component is responsible for the management of notification groups within the InfoCenterPane. It organizes how notification groups are displayed and interacted with, providing a streamlined interface for notification handling.                                                                                   |
+| NotificationGroup  | This class is used to manage collections of notifications. It allows for notifications within the same group to be handled collectively, supporting functionalities such as custom view factories for individualized notification appearances and sorting capabilities to control the order of notification presentation. |
+| NotificationView   | This represents the visual representation of a notification. It is where the design and layout of a notification are defined, making it crucial for the visual consistency and appeal of notifications.                                                                                                                   |
+| NotificationAction | Actions can be attached to notifications via Notification.getActions(). The UI will create a control (button or menu item) for each action so that the user can trigger the action. This allows for a quick response on incoming notifications, e.g. "open the mail".                                                     |
+| Notification       | At the core of the system, this class acts as the data model for a notification. It defines essential attributes of a notification such as its title, summary, and the time of occurrence, providing the foundational information needed for display in a NotificationView.                                               |
+
 
 ### Getting Started
 
