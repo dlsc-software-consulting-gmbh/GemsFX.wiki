@@ -10,7 +10,7 @@ Quick links:
 - [Common Method Reference](#common-method-reference)
 - [Additional References](#additional-references)
 ### Preview Image
-In the following guide, we will create this program together step by step.
+Now, we will create this JavaFX program with notifications together step by step.
 <img width="462" alt="image" src="https://github.com/dlsc-software-consulting-gmbh/GemsFX/assets/75261429/bfcf1690-02e1-4c88-899c-6635f936144b">
 
 ### Key Components
