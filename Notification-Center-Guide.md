@@ -1,6 +1,6 @@
 ### Overview
 
-GemsFX provides a robust yet user-friendly notification management system.
+GemsFX provides a robust and user-friendly notification management system.
 
 Quick links:
 
