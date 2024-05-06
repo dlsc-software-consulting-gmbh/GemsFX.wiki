@@ -22,15 +22,15 @@ These are some descriptions regarding the core of the notification system, helpi
 |--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | InfoCenterPane     | This is the primary container used in GemsFX for displaying notifications. It should be used as the root node of an application. It hosts the primary content / screen of the UI and overlays it with a specialized component, the InfoCenterView, for showing the actual notifications.                                                            |
 | InfoCenterView     | This component is responsible for the management of notification groups within the InfoCenterPane. It organizes how notification groups are displayed and interacted with, providing a streamlined interface for notification handling.                                                                                   |
-| NotificationGroup  | This model class is used to manage a list of notifications for each group. It allows for notifications within the same group to be handled collectively, supporting functionalities such as custom view factories for individualized notification appearances and sorting capabilities to control the order of notification presentation. One example for such a group could be "Mail" or "Messages".|
+| NotificationGroup  | This model class is used to manage a list of notifications for each group. It allows for notifications within the same group to be handled collectively, supporting functionalities such as view factories for custom notification appearances / visualizations and sorting capabilities to control the order of notifications. One example for such a group could be "Mail" or "Messages".|
 | NotificationView   | This view class represents the visual representation of a notification. It is where the design and layout of a notification are defined, making it crucial for the visual consistency and appeal of notifications.                                                                                                                   |
 | NotificationAction | Actions can be attached to notifications via Notification.getActions(). The UI will create a control (button or menu item) for each action so that the user can trigger the action. This allows for a quick response on incoming notifications, e.g. "open the mail".                                                     |
-| Notification       | At the core of the system, this class acts as the data model for a notification. It defines essential attributes of a notification such as its title, summary, and the time of occurrence, providing the foundational information needed for display in a NotificationView.                                               |
+| Notification       | At the core of the system, this class acts as the data model for a notification. It defines attributes / properties of a notification such as its title, summary, and the time of occurrence, providing the information needed for display in a NotificationView.                                               |
 
 
 ### Getting Started
 
-This guide will demonstrate how you can leverage this system to create a notification center panel with weather and
+This guide will demonstrate how you can use GemsFX to create a notification center panel with weather and
 message notifications.
 
 #### Tips
