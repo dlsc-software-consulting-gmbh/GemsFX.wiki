@@ -9,24 +9,26 @@ Quick links:
 - [Getting Started](#getting-started)
 - [Common Method Reference](#common-method-reference)
 - [Additional References](#additional-references)
+
 ### Preview Image
+
 Now, we will create this JavaFX program with notifications together step by step.
 
 <img width="462" alt="image" src="https://github.com/dlsc-software-consulting-gmbh/GemsFX/assets/75261429/bfcf1690-02e1-4c88-899c-6635f936144b">
 
 ### Key Components
+
 These are some descriptions regarding the core of the notification system, helping us grasp the concepts quickly.
 > If they are difficult to read, you can skip this section; we will further illustrate using simple code.
 
-| Component          | Description                                                                                                                                                                                                                                                                                                               |
-|--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| InfoCenterPane     | This is the primary container used in GemsFX for displaying notifications. It should be used as the root node of an application. It hosts the primary content / screen of the UI and overlays it with a specialized component, the InfoCenterView, for showing the actual notifications.                                                            |
-| InfoCenterView     | This component is responsible for the management of notification groups within the InfoCenterPane. It organizes how notification groups are displayed and interacted with, providing a streamlined interface for notification handling.                                                                                   |
-| NotificationGroup  | This model class is used to manage a list of notifications for each group. It allows for notifications within the same group to be handled collectively, supporting functionalities such as view factories for custom notification appearances / visualizations and sorting capabilities to control the order of notifications. One example for such a group could be "Mail" or "Messages".|
-| NotificationView   | This view class represents the visual representation of a notification. It is where the design and layout of a notification are defined, making it crucial for the visual consistency and appeal of notifications.                                                                                                                   |
-| NotificationAction | Actions can be attached to notifications via Notification.getActions(). The UI will create a control (button or menu item) for each action so that the user can trigger the action. This allows for a quick response on incoming notifications, e.g. "open the mail".                                                     |
-| Notification       | At the core of the system, this class acts as the data model for a notification. It defines attributes / properties of a notification such as its title, summary, and the time of occurrence, providing the information needed for display in a NotificationView.                                               |
-
+| Component          | Description                                                                                                                                                                                                                                                                                                                                                                                 |
+|--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| InfoCenterPane     | InfoCenterPane is the primary container used in GemsFX for displaying notifications. It is designed to host not only regular views but also to integrate a specialized component, the InfoCenterView, for managing notifications.                                                                                                                                                           |
+| InfoCenterView     | This component is responsible for the management of notification groups within the InfoCenterPane. It organizes how notification groups are displayed and interacted with, providing a streamlined interface for notification handling.                                                                                                                                                     |
+| NotificationGroup  | This model class is used to manage a list of notifications for each group. It allows for notifications within the same group to be handled collectively, supporting functionalities such as view factories for custom notification appearances / visualizations and sorting capabilities to control the order of notifications. One example for such a group could be "Mail" or "Messages". |
+| NotificationView   | This view class represents the visual representation of a notification. It is where the design and layout of a notification are defined, making it crucial for the visual consistency and appeal of notifications.                                                                                                                                                                          |
+| NotificationAction | Actions can be attached to notifications via Notification.getActions(). The UI will create a control (button or menu item) for each action so that the user can trigger the action. This allows for a quick response on incoming notifications, e.g. "open the mail".                                                                                                                       |
+| Notification       | At the core of the system, this class acts as the data model for a notification. It defines attributes / properties of a notification such as its title, summary, and the time of occurrence, providing the information needed for display in a NotificationView.                                                                                                                           |
 
 ### Getting Started
 
@@ -53,28 +55,28 @@ import javafx.stage.Stage;
 
 public class SimpleNotificationsApp extends Application {
 
-  @Override
-  public void start(Stage primaryStage) throws Exception {
+    @Override
+    public void start(Stage primaryStage) throws Exception {
 
-    // 1. Create an instance of InfoCenterPane
-    InfoCenterPane infoCenterPane = new InfoCenterPane();
-    infoCenterPane.setStyle("-fx-background-color: white;");
+        // 1. Create an instance of InfoCenterPane
+        InfoCenterPane infoCenterPane = new InfoCenterPane();
+        infoCenterPane.setStyle("-fx-background-color: white;");
 
-    // 2. set the content of the InfoCenterPane
-    BorderPane content = new BorderPane();
-    Button button = new Button("Create notifications!");
-    content.setCenter(button);
-    infoCenterPane.setContent(content);
+        // 2. set the content of the InfoCenterPane
+        BorderPane content = new BorderPane();
+        Button button = new Button("Create notifications!");
+        content.setCenter(button);
+        infoCenterPane.setContent(content);
 
-    // 3. Set the InfoCenterPane as the root node of the scene
-    Scene scene = new Scene(infoCenterPane, 800, 600);
-    primaryStage.setScene(scene);
-    primaryStage.show();
-  }
+        // 3. Set the InfoCenterPane as the root node of the scene
+        Scene scene = new Scene(infoCenterPane, 800, 600);
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
 
-  public static void main(String[] args) {
-    launch(args);
-  }
+    public static void main(String[] args) {
+        launch(args);
+    }
 }
 ```
 
@@ -96,41 +98,41 @@ import java.time.ZonedDateTime;
 
 public class SimpleNotificationsApp extends Application {
 
-  // 1. Image for Weather
-  private final Image weatherImage = new Image("https://icons.iconarchive.com/icons/wineass/ios7-redesign/256/Weather-icon.png", true);
+    // 1. Image for Weather
+    private final Image weatherImage = new Image("https://icons.iconarchive.com/icons/wineass/ios7-redesign/256/Weather-icon.png", true);
 
-  // 2. Weather Data Model
-  public record Weather(ZonedDateTime time, String forecast, String tips, String details) {
-  }
-
-  // 3. Weather Notification Data Model
-  public static class WeatherNotification extends Notification<Weather> {
-    public WeatherNotification(Weather weather) {
-      super(weather.forecast(), weather.details, weather.time());
-      // 3-1. Optional: set user object to store additional data.
-      //       If we need to get some data from the notification, we can use this.
-      setUserObject(weather);
+    // 2. Weather Data Model
+    public record Weather(ZonedDateTime time, String forecast, String tips, String details) {
     }
-  }
 
-  @Override
-  public void start(Stage primaryStage) throws Exception {
-    InfoCenterPane infoCenterPane = new InfoCenterPane();
-    infoCenterPane.setStyle("-fx-background-color: white;");
+    // 3. Weather Notification Data Model
+    public static class WeatherNotification extends Notification<Weather> {
+        public WeatherNotification(Weather weather) {
+            super(weather.forecast(), weather.details, weather.time());
+            // 3-1. Optional: set user object to store additional data.
+            //       If we need to get some data from the notification, we can use this.
+            setUserObject(weather);
+        }
+    }
 
-    BorderPane content = new BorderPane();
-    Button button = new Button("Create notifications!");
-    content.setCenter(button);
-    infoCenterPane.setContent(content);
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+        InfoCenterPane infoCenterPane = new InfoCenterPane();
+        infoCenterPane.setStyle("-fx-background-color: white;");
 
-    Scene scene = new Scene(infoCenterPane, 800, 600);
-    primaryStage.setScene(scene);
-    primaryStage.show();
-  }
+        BorderPane content = new BorderPane();
+        Button button = new Button("Create notifications!");
+        content.setCenter(button);
+        infoCenterPane.setContent(content);
 
-  public static void main(String[] args) {
-    launch(args);
-  }
+        Scene scene = new Scene(infoCenterPane, 800, 600);
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
 }
 ```
 
@@ -156,61 +158,61 @@ import java.time.ZonedDateTime;
 
 public class SimpleNotificationsApp extends Application {
 
-  private final Image weatherImage = new Image("https://icons.iconarchive.com/icons/wineass/ios7-redesign/256/Weather-icon.png", true);
+    private final Image weatherImage = new Image("https://icons.iconarchive.com/icons/wineass/ios7-redesign/256/Weather-icon.png", true);
 
-  public record Weather(ZonedDateTime time, String forecast, String tips, String details) {
-  }
-
-  public static class WeatherNotification extends Notification<Weather> {
-    public WeatherNotification(Weather weather) {
-      super(weather.forecast(), weather.details(), weather.time());
-      setUserObject(weather);
+    public record Weather(ZonedDateTime time, String forecast, String tips, String details) {
     }
-  }
 
-  @Override
-  public void start(Stage primaryStage) throws Exception {
-    InfoCenterPane infoCenterPane = new InfoCenterPane();
-    infoCenterPane.setStyle("-fx-background-color: white;");
+    public static class WeatherNotification extends Notification<Weather> {
+        public WeatherNotification(Weather weather) {
+            super(weather.forecast(), weather.details(), weather.time());
+            setUserObject(weather);
+        }
+    }
 
-    // 1. Create a Weather Notification Group
-    NotificationGroup<Weather, WeatherNotification> weatherGroup = new NotificationGroup<>("Weather");
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+        InfoCenterPane infoCenterPane = new InfoCenterPane();
+        infoCenterPane.setStyle("-fx-background-color: white;");
 
-    // 2. Set View Factory for Weather Group. Convert Notification Data model to View
-    weatherGroup.setViewFactory(notification -> {
-      // 2-1. Create a NotificationView for Weather
-      NotificationView<Weather, WeatherNotification> view = new NotificationView<>(notification);
+        // 1. Create a Weather Notification Group
+        NotificationGroup<Weather, WeatherNotification> weatherGroup = new NotificationGroup<>("Weather");
 
-      // 2-2. Optional: set custom graphic for the notification. if not set, default graphic will be used.
-      ImageView graphic = new ImageView(weatherImage);
-      graphic.setPreserveRatio(true);
-      graphic.setFitWidth(48);
-      view.setGraphic(graphic);
+        // 2. Set View Factory for Weather Group. Convert Notification Data model to View
+        weatherGroup.setViewFactory(notification -> {
+            // 2-1. Create a NotificationView for Weather
+            NotificationView<Weather, WeatherNotification> view = new NotificationView<>(notification);
 
-      // 2-3. Optional: Set content of the notification view. Here, we are displaying weather tips.
-      //     You can customize the content as needed.
-      Weather weather = notification.getUserObject();
-      view.setContent(new Label(weather.tips()));
+            // 2-2. Optional: set custom graphic for the notification. if not set, default graphic will be used.
+            ImageView graphic = new ImageView(weatherImage);
+            graphic.setPreserveRatio(true);
+            graphic.setFitWidth(48);
+            view.setGraphic(graphic);
 
-      return view;
-    });
+            // 2-3. Optional: Set content of the notification view. Here, we are displaying weather tips.
+            //     You can customize the content as needed.
+            Weather weather = notification.getUserObject();
+            view.setContent(new Label(weather.tips()));
 
-    // 3. Add Weather Group to InfoCenterPane
-    infoCenterPane.getInfoCenterView().getGroups().add(weatherGroup);
+            return view;
+        });
 
-    BorderPane content = new BorderPane();
-    Button button = new Button("Create notifications!");
-    content.setCenter(button);
-    infoCenterPane.setContent(content);
+        // 3. Add Weather Group to InfoCenterPane
+        infoCenterPane.getInfoCenterView().getGroups().add(weatherGroup);
 
-    Scene scene = new Scene(infoCenterPane, 800, 600);
-    primaryStage.setScene(scene);
-    primaryStage.show();
-  }
+        BorderPane content = new BorderPane();
+        Button button = new Button("Create notifications!");
+        content.setCenter(button);
+        infoCenterPane.setContent(content);
 
-  public static void main(String[] args) {
-    launch(args);
-  }
+        Scene scene = new Scene(infoCenterPane, 800, 600);
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
 }
 ```
 
