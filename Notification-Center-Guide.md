@@ -68,8 +68,9 @@ public class SimpleNotificationsApp extends Application {
         content.setCenter(button);
         infoCenterPane.setContent(content);
 
-        // 3. Set the InfoCenterPane as the root node of the scene
-        Scene scene = new Scene(infoCenterPane, 800, 600);
+        // 3. Wrap the InfoCenterPane in a StackPane.
+        StackPane root = new StackPane(infoCenterPane);
+        Scene scene = new Scene(root, 800, 600);
         primaryStage.setScene(scene);
         primaryStage.show();
     }
@@ -78,6 +79,23 @@ public class SimpleNotificationsApp extends Application {
         launch(args);
     }
 }
+```
+
+**Rendering Issue and Resolution for InfoCenterPane** <br>
+
+Known Issue on Windows
+> There is a known issue with the InfoCenterPane component on Windows systems where ghost images of previously hidden
+InfoCenterViews may appear occasionally. This problem does not occur on macOS, suggesting it may be a bug specific to
+the JavaFX implementation on Windows.
+
+Recommended Solution
+
+> To resolve this issue, it is advised not to use InfoCenterPane directly as the root of a Scene. Instead, consider
+wrapping InfoCenterPane in another layout container, such as a StackPane or another suitable container. This setup
+effectively eliminates the rendering anomaly and ensures better stability across platforms.
+```java
+InfoCenterPane infoCenterPane = new InfoCenterPane();
+StackPane root = new StackPane(infoCenterPane);
 ```
 
 #### Step 2. Incorporating Weather Notifications
@@ -124,8 +142,9 @@ public class SimpleNotificationsApp extends Application {
         Button button = new Button("Create notifications!");
         content.setCenter(button);
         infoCenterPane.setContent(content);
-
-        Scene scene = new Scene(infoCenterPane, 800, 600);
+        
+        StackPane root = new StackPane(infoCenterPane);
+        Scene scene = new Scene(root, 800, 600);
         primaryStage.setScene(scene);
         primaryStage.show();
     }
@@ -205,7 +224,8 @@ public class SimpleNotificationsApp extends Application {
         content.setCenter(button);
         infoCenterPane.setContent(content);
 
-        Scene scene = new Scene(infoCenterPane, 800, 600);
+        StackPane root = new StackPane(infoCenterPane);
+        Scene scene = new Scene(root, 800, 600);
         primaryStage.setScene(scene);
         primaryStage.show();
     }
@@ -289,7 +309,8 @@ public class SimpleNotificationsApp extends Application {
             weatherGroup.getNotifications().add(weatherNotification);
         });
 
-        Scene scene = new Scene(infoCenterPane, 800, 600);
+        StackPane root = new StackPane(infoCenterPane);
+        Scene scene = new Scene(root, 800, 600);
         primaryStage.setScene(scene);
         primaryStage.show();
 
@@ -425,7 +446,8 @@ public class SimpleNotificationsApp extends Application {
             messageGroup.getNotifications().add(new MessageNotification(new Message("John Doe", "Coffee break? Meet in the lounge at 3.", ZonedDateTime.now())));
         });
 
-        Scene scene = new Scene(infoCenterPane, 800, 600);
+        StackPane root = new StackPane(infoCenterPane);
+        Scene scene = new Scene(root, 800, 600);
         primaryStage.setTitle("GemsFX Notifications");
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -573,7 +595,8 @@ public class SimpleNotificationsApp extends Application {
             messageGroup.getNotifications().add(new MessageNotification(new Message("John Doe", "Coffee break? Meet in the lounge at 3.", ZonedDateTime.now())));
         });
 
-        Scene scene = new Scene(infoCenterPane, 800, 600);
+        StackPane root = new StackPane(infoCenterPane);
+        Scene scene = new Scene(root, 800, 600);
         primaryStage.setTitle("GemsFX Notifications");
         primaryStage.setScene(scene);
         primaryStage.show();
