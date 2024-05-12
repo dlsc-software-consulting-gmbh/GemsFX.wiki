@@ -37,7 +37,7 @@ message notifications.
 
 #### Tips
 
-- GemsFX Version: 2.12.0
+- GemsFX Version: 2.16.0
 - Java Version: 17
 - Images: Icons used in this guide are sourced from https://www.iconarchive.com. License: free for non-commercial use.
 
