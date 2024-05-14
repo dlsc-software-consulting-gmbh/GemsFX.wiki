@@ -54,7 +54,7 @@ public class CountriesSearchField extends SearchField<Country> {
         });
 
         // matcher
-        setMatcher((broker, searchText) -> broker.getName().toLowerCase().startsWith(searchText.toLowerCase()));
+        setMatcher((country, searchText) -> country.getName().toLowerCase().startsWith(searchText.toLowerCase()));
 
         // comparator
         setComparator(Comparator.comparing(Country::getName));
